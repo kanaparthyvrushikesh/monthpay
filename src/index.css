@@ -1,0 +1,180 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    /* MonthPay — premium dark fintech */
+    --background: 240 5% 5%;            /* #0B0B0C */
+    --foreground: 0 0% 98%;
+
+    --surface: 240 6% 8%;               /* tonal layer 1 */
+    --surface-elevated: 240 6% 11%;     /* tonal layer 2 */
+    --surface-high: 240 6% 14%;         /* tonal layer 3 */
+
+    --card: 240 6% 8%;
+    --card-foreground: 0 0% 98%;
+
+    --popover: 240 6% 10%;
+    --popover-foreground: 0 0% 98%;
+
+    --primary: 212 100% 60%;            /* electric blue */
+    --primary-foreground: 0 0% 100%;
+    --primary-glow: 212 100% 70%;
+
+    --secondary: 240 6% 13%;
+    --secondary-foreground: 0 0% 98%;
+
+    --muted: 240 6% 12%;
+    --muted-foreground: 240 5% 60%;
+
+    --accent: 212 100% 60%;
+    --accent-foreground: 0 0% 100%;
+
+    --success: 152 60% 52%;
+    --success-foreground: 0 0% 100%;
+    --warning: 42 90% 60%;
+    --warning-foreground: 240 6% 8%;
+    --destructive: 0 75% 62%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 240 6% 16%;
+    --input: 240 6% 14%;
+    --ring: 212 100% 60%;
+
+    --radius: 1rem;
+
+    --gradient-hero: linear-gradient(135deg, hsl(212 100% 60% / 0.18), hsl(212 100% 60% / 0.02));
+    --gradient-surface: linear-gradient(180deg, hsl(240 6% 10%), hsl(240 6% 7%));
+    --gradient-balance: linear-gradient(135deg, hsl(212 100% 60% / 0.35) 0%, hsl(265 90% 60% / 0.25) 45%, hsl(190 95% 55% / 0.18) 100%);
+    --gradient-ai: linear-gradient(135deg, hsl(265 90% 65%), hsl(212 100% 60%) 50%, hsl(190 95% 55%));
+    --gradient-mesh:
+      radial-gradient(at 18% 14%, hsl(212 100% 60% / 0.45) 0px, transparent 55%),
+      radial-gradient(at 88% 22%, hsl(265 90% 60% / 0.40) 0px, transparent 55%),
+      radial-gradient(at 70% 95%, hsl(190 95% 55% / 0.30) 0px, transparent 55%);
+    --shadow-glow: 0 8px 32px -8px hsl(212 100% 60% / 0.45);
+    --shadow-glow-strong: 0 20px 60px -18px hsl(212 100% 60% / 0.65);
+    --shadow-glow-purple: 0 20px 60px -18px hsl(265 90% 60% / 0.55);
+    --shadow-card: 0 4px 24px -8px hsl(0 0% 0% / 0.5);
+    --shadow-elevated: 0 12px 40px -12px hsl(0 0% 0% / 0.7);
+
+    --transition-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+
+    --sidebar-background: 240 6% 6%;
+    --sidebar-foreground: 0 0% 95%;
+    --sidebar-primary: 212 100% 60%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 6% 12%;
+    --sidebar-accent-foreground: 0 0% 98%;
+    --sidebar-border: 240 6% 16%;
+    --sidebar-ring: 212 100% 60%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: "cv11", "ss01", "ss03";
+  }
+
+  html, body, #root {
+    @apply min-h-screen;
+  }
+}
+
+@layer utilities {
+  .glow-primary {
+    box-shadow: var(--shadow-glow);
+  }
+  .surface {
+    background-color: hsl(var(--surface));
+  }
+  .surface-elevated {
+    background-color: hsl(var(--surface-elevated));
+  }
+  .surface-high {
+    background-color: hsl(var(--surface-high));
+  }
+  .tap-scale {
+    @apply transition-transform duration-150 active:scale-[0.96];
+  }
+  .glass {
+    background: linear-gradient(180deg, hsl(240 6% 10% / 0.72), hsl(240 6% 6% / 0.82));
+    backdrop-filter: blur(20px) saturate(160%);
+    -webkit-backdrop-filter: blur(20px) saturate(160%);
+    border: 1px solid hsl(0 0% 100% / 0.06);
+  }
+  .glass-strong {
+    background: linear-gradient(180deg, hsl(240 6% 14% / 0.85), hsl(240 6% 8% / 0.92));
+    backdrop-filter: blur(28px) saturate(180%);
+    -webkit-backdrop-filter: blur(28px) saturate(180%);
+    border: 1px solid hsl(0 0% 100% / 0.08);
+  }
+  .gradient-border {
+    position: relative;
+    background-clip: padding-box;
+  }
+  .gradient-border::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    padding: 1px;
+    border-radius: inherit;
+    background: linear-gradient(135deg, hsl(212 100% 60% / 0.6), hsl(265 90% 60% / 0.3), transparent 60%);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+            mask-composite: exclude;
+    pointer-events: none;
+  }
+  .text-gradient {
+    background: var(--gradient-ai);
+    -webkit-background-clip: text;
+            background-clip: text;
+    color: transparent;
+  }
+  .shimmer {
+    background: linear-gradient(110deg, transparent 30%, hsl(0 0% 100% / 0.08) 50%, transparent 70%);
+    background-size: 200% 100%;
+    animation: shimmer-slide 2.4s linear infinite;
+  }
+  .noise::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.04;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  }
+}
+
+@layer base {
+  @keyframes shimmer-slide {
+    to { background-position: -200% 0; }
+  }
+  @keyframes float-slow {
+    0%, 100% { transform: translateY(0) }
+    50% { transform: translateY(-6px) }
+  }
+  @keyframes mesh-spin {
+    0% { transform: rotate(0deg) scale(1.4); }
+    100% { transform: rotate(360deg) scale(1.4); }
+  }
+  @keyframes scan-line {
+    0% { transform: translateY(-100%); opacity: 0 }
+    10%, 90% { opacity: 1 }
+    100% { transform: translateY(100%); opacity: 0 }
+  }
+  @keyframes ai-pulse {
+    0%, 100% { box-shadow: 0 0 0 0 hsl(265 90% 60% / 0.5) }
+    50% { box-shadow: 0 0 0 12px hsl(265 90% 60% / 0) }
+  }
+}
